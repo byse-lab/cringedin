@@ -135,7 +135,7 @@ export function ProfilePage() {
       </section>
       <section className="section">
         <h2>Experience</h2>
-        {user.experience.length === 0 ? <p className="muted">None listed.</p> : null}
+        {user.experience.length === 0 ? <p className="empty-note">None listed.</p> : null}
         <ul className="plain-list">
           {user.experience.map((job) => (
             <li key={job.id} className="record">
@@ -150,7 +150,7 @@ export function ProfilePage() {
       </section>
       <section className="section">
         <h2>Education</h2>
-        {user.education.length === 0 ? <p className="muted">None listed.</p> : null}
+        {user.education.length === 0 ? <p className="empty-note">None listed.</p> : null}
         <ul className="plain-list">
           {user.education.map((school) => (
             <li key={school.id} className="record">
@@ -164,7 +164,7 @@ export function ProfilePage() {
       </section>
       <section className="section">
         <h2>Skills</h2>
-        {user.skills.length === 0 ? <p className="muted">None listed.</p> : null}
+        {user.skills.length === 0 ? <p className="empty-note">None listed.</p> : null}
         <ul className="chips">
           {user.skills.map((skill) => (
             <li key={skill}>{skill}</li>
@@ -175,7 +175,7 @@ export function ProfilePage() {
         <h2>Posts</h2>
         <p className="hint">Job openings and looking-for-work notes.</p>
         {posts.length === 0 ? (
-          <p className="muted">No posts.</p>
+          <p className="empty-note">No posts.</p>
         ) : (
           <div className="card-stack profile-post-list">
             {posts.map((post) => (

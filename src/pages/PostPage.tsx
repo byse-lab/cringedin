@@ -113,7 +113,7 @@ export function PostPage() {
       {post.type === "opening" && mine ? (
         <section className="section" id="applications">
           <h2>Applications</h2>
-          {applications.length === 0 ? <p className="muted">No applications yet.</p> : null}
+          {applications.length === 0 ? <p className="empty-note">No applications yet.</p> : null}
           <ul className="plain-list">
             {applications.map((application) => {
               const applicant = userById(state, application.applicantId);
@@ -173,7 +173,7 @@ export function PostPage() {
       <section className="section" id="comments">
         <h2>Comments</h2>
         <p className="hint">Comments stay on this post. 160 characters.</p>
-        {comments.length === 0 ? <p className="muted">No comments yet.</p> : null}
+        {comments.length === 0 ? <p className="empty-note">No comments yet.</p> : null}
         <ul className="plain-list">
           {comments.map((item) => {
             const person = userById(state, item.authorId);

@@ -97,7 +97,7 @@ export function SearchPage() {
         <>
           <section className="section">
             <h2>People</h2>
-            {people.length === 0 ? <p className="muted">No one matches.</p> : null}
+            {people.length === 0 ? <p className="empty-note">No one matches.</p> : null}
             <ul className="plain-list result-grid people-results">
               {people.map((user) => (
                 <li key={user.id} className="result-card">
@@ -117,7 +117,7 @@ export function SearchPage() {
           </section>
           <section className="section">
             <h2>Job openings</h2>
-            {openings.length === 0 ? <p className="muted">No opening matches.</p> : null}
+            {openings.length === 0 ? <p className="empty-note">No opening matches.</p> : null}
             <div className="card-stack search-posts">
               {openings.map((post) => (
                 <PostArticle key={post.id} post={post} clamp />
@@ -126,7 +126,7 @@ export function SearchPage() {
           </section>
           <section className="section">
             <h2>People looking</h2>
-            {looking.length === 0 ? <p className="muted">No one looking matches.</p> : null}
+            {looking.length === 0 ? <p className="empty-note">No one looking matches.</p> : null}
             <div className="card-stack search-posts">
               {looking.map((post) => (
                 <PostArticle key={post.id} post={post} clamp />

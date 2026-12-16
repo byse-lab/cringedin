@@ -39,7 +39,7 @@ export function NetworkPage() {
       <ErrorNote>{error}</ErrorNote>
       <section className="section">
         <h2>Requests</h2>
-        {incoming.length === 0 ? <p className="muted">No requests waiting.</p> : null}
+        {incoming.length === 0 ? <p className="empty-note">No requests waiting.</p> : null}
         <ul className="plain-list people-grid">
           {incoming.map((item) => {
             const person = userById(state, item.fromId);
@@ -68,7 +68,7 @@ export function NetworkPage() {
       </section>
       <section className="section">
         <h2>Waiting on them</h2>
-        {outgoing.length === 0 ? <p className="muted">No requests out.</p> : null}
+        {outgoing.length === 0 ? <p className="empty-note">No requests out.</p> : null}
         <ul className="plain-list people-grid">
           {outgoing.map((item) => {
             const person = userById(state, item.toId);
@@ -92,7 +92,7 @@ export function NetworkPage() {
       </section>
       <section className="section">
         <h2>Connections</h2>
-        {connected.length === 0 ? <p className="muted">No connections yet.</p> : null}
+        {connected.length === 0 ? <p className="empty-note">No connections yet.</p> : null}
         <ul className="plain-list people-grid">
           {connected.map((item) => {
             const otherId = item.fromId === me.id ? item.toId : item.fromId;
