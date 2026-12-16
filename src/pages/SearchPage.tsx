@@ -85,7 +85,7 @@ export function SearchPage() {
           <section className="section">
             <h2>People</h2>
             {people.length === 0 ? <p className="muted">No one matches.</p> : null}
-            <ul className="plain-list">
+            <ul className="plain-list result-grid">
               {people.map((user) => (
                 <li key={user.id} className="result-card">
                   <Link to={`/people/${user.id}`} className="person-row">
@@ -102,7 +102,7 @@ export function SearchPage() {
           <section className="section">
             <h2>Job openings</h2>
             {openings.length === 0 ? <p className="muted">No opening matches.</p> : null}
-            <ul className="plain-list">
+            <ul className="plain-list result-grid">
               {openings.map((post) =>
                 post.type === "opening" ? (
                   <li key={post.id} className="result-card">
@@ -120,7 +120,7 @@ export function SearchPage() {
           <section className="section">
             <h2>People looking</h2>
             {looking.length === 0 ? <p className="muted">No one looking matches.</p> : null}
-            <ul className="plain-list">
+            <ul className="plain-list result-grid">
               {looking.map((post) => {
                 const author = userById(state, post.authorId);
                 return (

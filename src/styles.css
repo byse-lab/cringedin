@@ -1386,3 +1386,24 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
     justify-content: center;
   }
 }
+
+.result-grid { display: grid; gap: 10px; }
+.result-grid .result-card {
+  margin: 0;
+  background: #f7fafb;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+.page .section .result-grid .result-card { border-bottom: 1px solid var(--line); }
+.conversation > .empty {
+  margin: auto;
+  text-align: center;
+  color: var(--muted);
+  font-weight: 600;
+  padding: 28px 16px;
+}
+
+@media (min-width: 800px) {
+  .result-grid { grid-template-columns: 1fr 1fr; }
+}
