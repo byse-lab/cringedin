@@ -111,7 +111,7 @@ export function ComposerPage() {
             <input value={location} onChange={(event) => setLocation(event.target.value)} maxLength={LIMITS.location} required />
           </Field>
           {type === "opening" ? (
-            <>
+            <div className="compose-pair">
               <Field label="Workplace">
                 <select value={workplace} onChange={(event) => setWorkplace(event.target.value as Workplace | "")} required>
                   <option value="">Select</option>
@@ -128,7 +128,7 @@ export function ComposerPage() {
                   <option value="contract">Contract</option>
                 </select>
               </Field>
-            </>
+            </div>
           ) : null}
           <Field
             label={type === "opening" ? "The work" : "The note"}
