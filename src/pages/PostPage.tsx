@@ -1,5 +1,5 @@
-import { useState, type FormEvent } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { useEffect, useState, type FormEvent } from "react";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { Avatar } from "../components/Avatar";
 import { PostArticle } from "../components/PostViews";
 import { Counter, ErrorNote, Field, errText, usePageTitle } from "../components/ui";
@@ -20,6 +20,17 @@ export function PostPage() {
   const [applyError, setApplyError] = useState("");
   const [sent, setSent] = useState(false);
   usePageTitle(post?.role ?? "Post");
+  const location = useLocation();
+
+  useEffect(() => {
+    if (location.hash !== "#apply") return;
+    const target = document.getElementById("apply");
+    if (!target) return;
+    const frame = window.requestAnimationFrame(() => {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [location.hash, location.pathname, post?.id]);
 
   if (!post || (post.type !== "opening" && post.type !== "seeking")) {
     return (

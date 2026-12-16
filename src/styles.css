@@ -1738,3 +1738,22 @@ fieldset.field .check {
     margin: 0;
   }
 }
+
+#apply { scroll-margin-top: 204px; }
+@media (min-width: 760px) {
+  #apply { scroll-margin-top: 88px; }
+}
+
+@media (max-width: 640px) {
+  .profile-head .cluster {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .profile-head .cluster .button,
+  .profile-head .cluster a,
+  .profile-head .cluster button {
+    justify-content: center;
+    width: 100%;
+  }
+}
