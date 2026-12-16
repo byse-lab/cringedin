@@ -1808,3 +1808,8 @@ fieldset.field .check {
   font-weight: 650;
   font-size: 0.9rem;
 }
+
+/* Phone search: the button fills the row under the field. */
+@media (max-width: 719px) {
+  .search-form .button { width: 100%; justify-content: center; min-height: 44px; }
+}
