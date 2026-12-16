@@ -171,19 +171,19 @@ export function ProfilePage() {
           ))}
         </ul>
       </section>
-      <div className="subsection-head">
+      <section className="section profile-posts">
         <h2>Posts</h2>
         <p className="hint">Job openings and looking-for-work notes.</p>
-      </div>
-      {posts.length === 0 ? (
-        <p className="empty-card">No posts.</p>
-      ) : (
-        <div className="card-stack">
-          {posts.map((post) => (
-            <PostArticle key={post.id} post={post} clamp />
-          ))}
-        </div>
-      )}
+        {posts.length === 0 ? (
+          <p className="muted">No posts.</p>
+        ) : (
+          <div className="card-stack profile-post-list">
+            {posts.map((post) => (
+              <PostArticle key={post.id} post={post} clamp />
+            ))}
+          </div>
+        )}
+      </section>
       {self ? (
         <button
           type="button"
