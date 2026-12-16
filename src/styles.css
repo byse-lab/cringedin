@@ -1679,3 +1679,27 @@ fieldset.field .check {
   .posted-by-row .cluster { width: 100%; }
   .posted-by-row .cluster .button { flex: 1; justify-content: center; }
 }
+
+.conversation-head .back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 6px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: #fff;
+  text-decoration: none;
+  font-weight: 650;
+}
+.conversation-head .back::before { content: "←"; }
+.conversation-head .back:hover { border-color: #146072; }
+@media (min-width: 760px) {
+  .conversation-head .back { display: none; }
+}
+
+.app-card .person-row small.app-when {
+  display: block;
+  margin-top: 2px;
+  white-space: nowrap;
+}

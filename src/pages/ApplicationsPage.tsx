@@ -66,8 +66,9 @@ export function ApplicationsPage() {
                   <span>
                     <strong>{applicant.name}</strong>
                     <small>
-                      {post.role} at {post.company} · {formatWhen(item.createdAt)}
+                      {post.role} at {post.company}
                     </small>
+                    <small className="app-when">{formatWhen(item.createdAt)}</small>
                   </span>
                 </Link>
                 {item.note ? <p className="app-note">{item.note}</p> : null}
