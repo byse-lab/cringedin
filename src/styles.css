@@ -1519,3 +1519,35 @@ fieldset.field .check {
 @media (min-width: 900px) {
   .profile-post-list { grid-template-columns: 1fr; }
 }
+
+.edit-records .block {
+  margin-top: 10px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #f7fafb;
+}
+.edit-records .block:last-of-type { border-bottom: 1px solid var(--line); }
+.edit-skills .chips { margin-top: 4px; }
+.edit-skills .chips li { background: #fff; padding-right: 6px; }
+.edit-skills .chips .text-button {
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  color: #5c6b76;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #eef3f5;
+}
+.edit-skills .inline-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: end;
+  max-width: 560px;
+}
+.edit-skills .inline-form .button { margin: 0; }
+@media (max-width: 640px) {
+  .edit-skills .inline-form { grid-template-columns: 1fr; }
+  .edit-skills .inline-form .button { justify-self: start; }
+}

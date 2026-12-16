@@ -93,7 +93,7 @@ export function EditProfilePage() {
         </button>
       </form>
 
-      <section className="section">
+      <section className="section edit-records">
         <h2>Experience</h2>
         {me.experience.map((job) => (
           <ExperienceEditor
@@ -109,7 +109,7 @@ export function EditProfilePage() {
         />
       </section>
 
-      <section className="section">
+      <section className="section edit-records">
         <h2>Education</h2>
         {me.education.map((school) => (
           <EducationEditor
@@ -122,7 +122,7 @@ export function EditProfilePage() {
         <RecordForm kind="education" onSubmit={(input) => run(() => addEducation(input as Omit<Education, "id">))} />
       </section>
 
-      <section className="section">
+      <section className="section edit-skills">
         <h2>Skills</h2>
         <ul className="chips">
           {me.skills.map((item) => (
