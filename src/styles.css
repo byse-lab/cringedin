@@ -1551,3 +1551,35 @@ fieldset.field .check {
   .edit-skills .inline-form { grid-template-columns: 1fr; }
   .edit-skills .inline-form .button { justify-self: start; }
 }
+
+.search-tries .try-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.try-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid #c5d4da;
+  background: #fff;
+  color: #071525;
+  font-weight: 650;
+  text-decoration: none;
+}
+.try-chip:hover { border-color: #146072; color: #0d3b4c; }
+
+.site-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: baseline;
+  margin: 28px 4px 8px;
+  padding-top: 16px;
+  border-top: 1px solid #d5e0e4;
+  color: #5c6b76;
+  font-size: 13px;
+}
+.site-foot strong { color: #071525; }

@@ -140,6 +140,10 @@ export function Shell() {
         </nav>
         <main id="content" className="column">
           <Outlet />
+          <footer className="site-foot">
+            <strong>CringedIn</strong>
+            <span>Post a job opening, or a note that you are looking for work. There is no third kind.</span>
+          </footer>
         </main>
       </div>
     </div>

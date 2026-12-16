@@ -80,6 +80,18 @@ export function SearchPage() {
           </section>
         </div>
       ) : null}
+      {!q ? (
+        <section className="section search-tries">
+          <h2>Try a search</h2>
+          <div className="try-row">
+            {["Press operator", "Cartographer", "Portland", "survey"].map((term) => (
+              <Link key={term} className="try-chip" to={`/search?q=${encodeURIComponent(term)}`}>
+                {term}
+              </Link>
+            ))}
+          </div>
+        </section>
+      ) : null}
       {q ? (
         <>
           <section className="section">
