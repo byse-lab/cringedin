@@ -185,6 +185,7 @@ export function ProfilePage() {
         )}
       </section>
       {self ? (
+        <p className="restore-row">
         <button
           type="button"
           className="text-button"
@@ -197,6 +198,7 @@ export function ProfilePage() {
         >
           Restore sample data
         </button>
+        </p>
       ) : null}
     </div>
   );

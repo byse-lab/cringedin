@@ -1367,6 +1367,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
     grid-template-columns: minmax(280px, 0.9fr) minmax(360px, 1.1fr);
     gap: 22px;
     margin-top: 40px;
+    align-items: center;
   }
   .auth-pitch { min-height: 420px; padding: 36px 32px; }
   .auth-pitch h2 { font-size: 2.4rem; }
@@ -1792,4 +1793,18 @@ fieldset.field .check {
 
 @media (min-width: 800px) {
   .people-grid > li:only-child { grid-column: 1 / -1; }
+}
+
+
+/* Messages: the empty pane offers the conversations instead of sitting blank. */
+.restore-row { margin: 4px 0 0; }
+.restore-row .text-button {
+  text-decoration: none;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 6px 12px;
+  background: #fff;
+  color: var(--navy);
+  font-weight: 650;
+  font-size: 0.9rem;
 }
