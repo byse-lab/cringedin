@@ -26,7 +26,7 @@ export function NotificationsPage() {
         ) : null}
       </div>
       {items.length === 0 ? <p className="empty-card">No alerts.</p> : null}
-      <ul className="plain-list stack-list">
+      <ul className="plain-list stack-list notice-cards">
         {items.map((item) => (
           <li key={item.id} className={item.read ? "notice" : "notice unread"}>
             <Link to={item.href} onClick={() => markNotificationRead(item.id)}>

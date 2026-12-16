@@ -40,7 +40,7 @@ export function NetworkPage() {
       <section className="section">
         <h2>Requests</h2>
         {incoming.length === 0 ? <p className="muted">No requests waiting.</p> : null}
-        <ul className="plain-list">
+        <ul className="plain-list people-grid">
           {incoming.map((item) => {
             const person = userById(state, item.fromId);
             if (!person) return null;
@@ -69,7 +69,7 @@ export function NetworkPage() {
       <section className="section">
         <h2>Waiting on them</h2>
         {outgoing.length === 0 ? <p className="muted">No requests out.</p> : null}
-        <ul className="plain-list">
+        <ul className="plain-list people-grid">
           {outgoing.map((item) => {
             const person = userById(state, item.toId);
             if (!person) return null;
@@ -93,7 +93,7 @@ export function NetworkPage() {
       <section className="section">
         <h2>Connections</h2>
         {connected.length === 0 ? <p className="muted">No connections yet.</p> : null}
-        <ul className="plain-list">
+        <ul className="plain-list people-grid">
           {connected.map((item) => {
             const otherId = item.fromId === me.id ? item.toId : item.fromId;
             const person = userById(state, otherId);
@@ -117,7 +117,7 @@ export function NetworkPage() {
       </section>
       <section className="section">
         <h2>People you have not met here</h2>
-        <ul className="plain-list">
+        <ul className="plain-list people-grid">
           {suggested.map((person) => (
             <li key={person.id} className="block person-line">
               <Link to={`/people/${person.id}`} className="person-row">

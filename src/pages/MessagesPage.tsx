@@ -55,10 +55,16 @@ export function MessagesPage() {
 
   return (
     <div className="page messages-page" data-testid="messages-page">
+      <div className="page-head">
+        <div>
+          <p className="eyebrow">Between two people</p>
+          <h1>Messages</h1>
+          <p className="lede">Messages stay between two people. They are not posts.</p>
+        </div>
+      </div>
       <div className={showThread ? "inbox has-thread" : "inbox"}>
         <div className="thread-list">
-          <h1>Messages</h1>
-          <p className="hint">Messages stay between two people. They are not posts.</p>
+          <h2>Conversations</h2>
           {threads.length === 0 ? <p className="empty">No messages yet. Write to a connection from their profile.</p> : null}
           <ul className="plain-list">
             {threads.map((thread) => {
