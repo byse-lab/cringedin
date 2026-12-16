@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="robots" content="noindex" />
+    <title>CringedIn</title>
+    <meta
+      name="description"
+      content="CringedIn publishes two kinds of posts: a job opening, or a note that you are looking for work."
+    />
+    <link rel="icon" href="/cringedin/favicon.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var redirect = sessionStorage.getItem("cringedin-redirect");
+          if (!redirect) return;
+          sessionStorage.removeItem("cringedin-redirect");
+          if (redirect !== location.href) history.replaceState(null, "", redirect);
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="/cringedin/assets/index-BB6Ukpx2.js"></script>
+    <link rel="stylesheet" crossorigin href="/cringedin/assets/index-BWDHUe8f.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
