@@ -55,6 +55,16 @@ export function SignInPage() {
           <Brand />
         </Link>
       </header>
+      <div className="auth-stage">
+      <aside className="auth-pitch">
+        <p className="eyebrow">One rule</p>
+        <h2>Post a seat, or say you want one.</h2>
+        <p>A job opening, if you are hiring. A short note, if you are looking for work. There is no third kind.</p>
+        <ul>
+          <li>Job opening. A seat you need to fill.</li>
+          <li>Looking for work. A seat you want.</li>
+        </ul>
+      </aside>
       <div className="auth-card">
       <h1>Sign in</h1>
       <p className="lede">
@@ -126,6 +136,7 @@ export function SignInPage() {
         <Link to="/">Look at the board first</Link>
       </p>
       </div>
+      </div>
     </main>
   );
 }
@@ -159,6 +170,16 @@ export function SignUpPage() {
           <Brand />
         </Link>
       </header>
+      <div className="auth-stage">
+      <aside className="auth-pitch">
+        <p className="eyebrow">One rule</p>
+        <h2>Post a seat, or say you want one.</h2>
+        <p>A job opening, if you are hiring. A short note, if you are looking for work. There is no third kind.</p>
+        <ul>
+          <li>Job opening. A seat you need to fill.</li>
+          <li>Looking for work. A seat you want.</li>
+        </ul>
+      </aside>
       <div className="auth-card">
       <h1>Create an account</h1>
       <p className="lede">You can post a job opening, or a note that you are looking for work. That is the list.</p>
@@ -189,6 +210,7 @@ export function SignUpPage() {
       <p>
         Already have an account? <Link to="/signin">Sign in</Link>
       </p>
+      </div>
       </div>
     </main>
   );
