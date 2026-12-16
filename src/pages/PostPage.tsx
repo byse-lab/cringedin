@@ -75,25 +75,27 @@ export function PostPage() {
       </p>
       <PostArticle post={post} />
       {author ? (
-        <div className="section">
+        <div className="section posted-by">
           <h2>Posted by</h2>
-          <Link to={`/people/${author.id}`} className="person-row">
-            <Avatar user={author} />
-            <span>
-              <strong>{author.name}</strong>
-              <small>{author.headline}</small>
-            </span>
-          </Link>
-        </div>
-      ) : null}
-      {mine ? (
-        <div className="cluster">
-          <Link className="button secondary" to={`/compose/${post.id}`}>
-            Revise
-          </Link>
-          <button type="button" className="button quiet" onClick={onRemove}>
-            Remove
-          </button>
+          <div className="posted-by-row">
+            <Link to={`/people/${author.id}`} className="person-row">
+              <Avatar user={author} />
+              <span>
+                <strong>{author.name}</strong>
+                <small>{author.headline}</small>
+              </span>
+            </Link>
+            {mine ? (
+              <div className="cluster">
+                <Link className="button secondary" to={`/compose/${post.id}`}>
+                  Revise
+                </Link>
+                <button type="button" className="button quiet" onClick={onRemove}>
+                  Remove
+                </button>
+              </div>
+            ) : null}
+          </div>
         </div>
       ) : null}
 

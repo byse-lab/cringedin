@@ -1,4 +1,4 @@
-import { Navigate, Outlet, Route, Routes, useLocation } from "react-router-dom";
+import { Link, Navigate, Outlet, Route, Routes, useLocation } from "react-router-dom";
 import { Shell } from "./components/Shell";
 import { useStore } from "./store";
 import { ApplicationsPage } from "./pages/ApplicationsPage";
@@ -27,8 +27,15 @@ function Private() {
 function Missing() {
   return (
     <div className="page">
-      <h1>Not on the board</h1>
-      <p className="lede">That page is not here.</p>
+      <section className="missing-card">
+        <p className="eyebrow">Off the board</p>
+        <h1>Not on the board</h1>
+        <p className="lede">That page is not here. The feed only holds job openings and notes from people looking for work.</p>
+        <div className="cluster">
+          <Link className="button" to="/">Back to the feed</Link>
+          <Link className="button secondary" to="/jobs">See jobs</Link>
+        </div>
+      </section>
     </div>
   );
 }

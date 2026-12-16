@@ -69,7 +69,7 @@ export function EditProfilePage() {
         <Field label="Location">
           <input value={location} onChange={(event) => setLocation(event.target.value)} maxLength={LIMITS.location} />
         </Field>
-        <Field label="About" hint="Shown on your profile. It does not publish a post.">
+        <Field label="About">
           <textarea value={about} onChange={(event) => setAbout(event.target.value)} maxLength={LIMITS.about} rows={5} />
         </Field>
         <fieldset className="field">

@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { Avatar } from "../components/Avatar";
+import { PostArticle } from "../components/PostViews";
 import { usePageTitle } from "../components/ui";
 import { matchesQuery, sortedPosts, userById } from "../domain/select";
 import { useStore } from "../store";
@@ -97,16 +98,19 @@ export function SearchPage() {
           <section className="section">
             <h2>People</h2>
             {people.length === 0 ? <p className="muted">No one matches.</p> : null}
-            <ul className="plain-list result-grid">
+            <ul className="plain-list result-grid people-results">
               {people.map((user) => (
                 <li key={user.id} className="result-card">
                   <Link to={`/people/${user.id}`} className="person-row">
-                    <Avatar user={user} size={36} />
+                    <Avatar user={user} size={44} />
                     <span>
                       <strong>{user.name}</strong>
                       <small>{user.headline}</small>
+                      <small className="result-place">{user.location}</small>
                     </span>
                   </Link>
+                  {user.openTo === "hiring" ? <span className="status-pill hiring">Hiring</span> : null}
+                  {user.openTo === "looking" ? <span className="status-pill looking">Looking for work</span> : null}
                 </li>
               ))}
             </ul>
@@ -114,39 +118,20 @@ export function SearchPage() {
           <section className="section">
             <h2>Job openings</h2>
             {openings.length === 0 ? <p className="muted">No opening matches.</p> : null}
-            <ul className="plain-list result-grid">
-              {openings.map((post) =>
-                post.type === "opening" ? (
-                  <li key={post.id} className="result-card">
-                    <Link to={`/p/${post.id}`}>
-                      <strong>{post.role}</strong>
-                    </Link>
-                    <p className="meta">
-                      {post.company} · {post.location}
-                    </p>
-                  </li>
-                ) : null,
-              )}
-            </ul>
+            <div className="card-stack search-posts">
+              {openings.map((post) => (
+                <PostArticle key={post.id} post={post} clamp />
+              ))}
+            </div>
           </section>
           <section className="section">
             <h2>People looking</h2>
             {looking.length === 0 ? <p className="muted">No one looking matches.</p> : null}
-            <ul className="plain-list result-grid">
-              {looking.map((post) => {
-                const author = userById(state, post.authorId);
-                return (
-                  <li key={post.id} className="result-card">
-                    <Link to={`/p/${post.id}`}>
-                      <strong>{post.role}</strong>
-                    </Link>
-                    <p className="meta">
-                      {author?.name} · {post.location}
-                    </p>
-                  </li>
-                );
-              })}
-            </ul>
+            <div className="card-stack search-posts">
+              {looking.map((post) => (
+                <PostArticle key={post.id} post={post} clamp />
+              ))}
+            </div>
           </section>
         </>
       ) : null}
