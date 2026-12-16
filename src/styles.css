@@ -1648,7 +1648,7 @@ fieldset.field .check {
 }
 
 .missing-card {
-  max-width: 640px;
+  max-width: none;
   padding: 28px 28px 26px;
   background: #fff;
   border: 1px solid var(--line);
