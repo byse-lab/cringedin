@@ -1703,3 +1703,38 @@ fieldset.field .check {
   margin-top: 2px;
   white-space: nowrap;
 }
+
+@media (max-width: 759px) {
+  .sidenav {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    row-gap: 4px;
+  }
+  .sidenav a {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 8px 8px;
+    font-size: 0.86rem;
+  }
+}
+
+@media (max-width: 759px) {
+  .sidenav {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .sidenav a {
+    flex-direction: column;
+    gap: 3px;
+    padding: 7px 4px;
+    font-size: 0.75rem;
+    text-align: center;
+    position: relative;
+  }
+  .sidenav .badge {
+    position: absolute;
+    top: 2px;
+    right: 8px;
+    margin: 0;
+  }
+}
