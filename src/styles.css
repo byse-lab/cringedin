@@ -1407,3 +1407,41 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
 @media (min-width: 800px) {
   .result-grid { grid-template-columns: 1fr 1fr; }
 }
+
+/* Forms: keep action buttons their own size, except the sign-in and sign-up submit. */
+.form > .button,
+.form > .cluster {
+  justify-self: start;
+}
+.form > .button { min-width: 148px; }
+.auth-card .form > .button { justify-self: stretch; }
+
+fieldset.field .check {
+  display: inline-flex;
+  margin: 0 8px 8px 0;
+  padding: 8px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: #fff;
+  cursor: pointer;
+}
+fieldset.field .check:has(input:checked) {
+  background: #071525;
+  border-color: #071525;
+  color: #fff;
+}
+fieldset.field .check input { accent-color: #146072; }
+fieldset.field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0;
+}
+fieldset.field legend,
+fieldset.field small {
+  flex: 0 0 100%;
+}
+fieldset.field .check {
+  width: auto;
+  flex: none;
+}
