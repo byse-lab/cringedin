@@ -60,7 +60,7 @@ export function JobsPage() {
         <div className="filters">
           <label>
             <span>Search</span>
-            <input value={q} onChange={(event) => setQ(event.target.value)} placeholder="Role or company" />
+            <input value={q} onChange={(event) => setQ(event.target.value)} placeholder={tab === "looking" ? "Role or name" : "Role or company"} />
           </label>
           <label>
             <span>Place</span>
