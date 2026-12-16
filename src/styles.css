@@ -1770,3 +1770,10 @@ fieldset.field .check {
     gap: 14px;
   }
 }
+
+@media (max-width: 640px) {
+  .profile-head .cluster .button.quiet {
+    grid-column: 1 / -1;
+    white-space: nowrap;
+  }
+}

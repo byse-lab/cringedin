@@ -113,19 +113,19 @@ export function ProfilePage() {
                 Sign in
               </Link>
             ) : null}
+            {rel === "connected" && connection && !self ? (
+              <button type="button" className="button quiet" onClick={() => run(() => removeConnection(connection.id))}>
+                Remove connection
+              </button>
+            ) : null}
+            {rel === "outgoing" && connection ? (
+              <button type="button" className="button quiet" onClick={() => run(() => declineConnection(connection.id))}>
+                Withdraw request
+              </button>
+            ) : null}
           </>
         )}
           </div>
-      {rel === "connected" && connection && !self ? (
-        <button type="button" className="text-button" onClick={() => run(() => removeConnection(connection.id))}>
-          Remove connection
-        </button>
-      ) : null}
-      {rel === "outgoing" && connection ? (
-        <button type="button" className="text-button" onClick={() => run(() => declineConnection(connection.id))}>
-          Withdraw request
-        </button>
-      ) : null}
         </div>
       </header>
 
