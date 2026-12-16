@@ -70,6 +70,9 @@ export function PostPage() {
 
   return (
     <div className="page" data-testid="post-page">
+      <p className="back-row">
+        <Link to="/">Back to the feed</Link>
+      </p>
       <PostArticle post={post} />
       {author ? (
         <div className="section">

@@ -1,7 +1,7 @@
 import type { State, User } from "../types";
 
 export const DEMO_PASSWORD = "notice";
-export const STORAGE_KEY = "plainwork.v1";
+export const STORAGE_KEY = "cringedin.v2";
 
 const password = DEMO_PASSWORD;
 
@@ -807,6 +807,20 @@ export function seedState(): State {
         applicantId: "u_yara",
         note: "I have planned capacity and queues, not truck yards. Sending this because the posting sounds half like analysis.",
         createdAt: "2026-12-14T22:00:00.000Z",
+      },
+      {
+        id: "a3",
+        postId: "p_press",
+        applicantId: "u_samir",
+        note: "I have run a finishing line on day shift. I can keep a press in spec and show a new hire the safe way.",
+        createdAt: "2026-12-15T19:20:00.000Z",
+      },
+      {
+        id: "a4",
+        postId: "p_press",
+        applicantId: "u_owen",
+        note: "Most of my work is facilities, not a press. I am applying because the floor and the safe way to run it are written plainly.",
+        createdAt: "2026-12-14T18:05:00.000Z",
       },
     ],
     notifications: [

@@ -92,7 +92,11 @@ export function MessagesPage() {
         </div>
         <div className="conversation" data-testid="conversation">
           {!partner ? (
-            <p className="empty">Choose a conversation.</p>
+            <div className="inbox-empty">
+              <p className="eyebrow">Between two people</p>
+              <h2>Choose a conversation.</h2>
+              <p>Open a thread on the left. A message stays with the two people in it. It is not a post.</p>
+            </div>
           ) : (
             <>
               <header className="conversation-head">

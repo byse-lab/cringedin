@@ -27,8 +27,12 @@ export function ApplicationsPage() {
       </div>
       <section className="section">
         <h2>Sent</h2>
-        {sent.length === 0 ? <p className="muted">You have not applied.</p> : null}
-        <ul className="plain-list">
+        {sent.length === 0 ? (
+          <p className="empty-note">
+            You have not applied. <Link to="/jobs">See open seats</Link>.
+          </p>
+        ) : null}
+        <ul className="plain-list app-grid">
           {sent.map((item) => {
             const post = state.posts.find((post) => post.id === item.postId);
             if (!post || post.type !== "opening") return null;
@@ -49,8 +53,8 @@ export function ApplicationsPage() {
       </section>
       <section className="section">
         <h2>Received</h2>
-        {received.length === 0 ? <p className="muted">No applications on your openings.</p> : null}
-        <ul className="plain-list">
+        {received.length === 0 ? <p className="empty-note">No applications on your openings.</p> : null}
+        <ul className="plain-list app-grid">
           {received.map((item) => {
             const post = state.posts.find((post) => post.id === item.postId);
             const applicant = userById(state, item.applicantId);
